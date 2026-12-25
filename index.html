@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yeat 2026: vote for the song of the year</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--line:#ffffff26}
+body,.t-all{--c1:#8f7bff;--c2:#6ff3ff}
+.t-adl{--c1:#4fc79a;--c2:#f6bccb;--s:6s}
+.t-cocoon{--c1:#aab3c2;--c2:#ffffff;--s:14s}
+.t-luh{--c1:#8fb56a;--c2:#f0c75a;--s:4s}
+.t-single{--c1:#b45cff;--c2:#ff8ad8;--s:9s}
+.t-feature{--c1:#7aa7ff;--c2:#e8eefc;--s:11s}
+.t-leak{--c1:#ff2e88;--c2:#9b5cff;--s:5s}
+.t-fit{--c1:#b9c4dc;--c2:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.5 Manrope,system-ui,sans-serif;color:#f6f4ff;background:#07060f;min-height:100vh}
+body::before,body::after{content:'';position:fixed;z-index:-1;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c1),transparent);opacity:.32;top:-40vmax;left:-30vmax;animation:drift 14s ease-in-out infinite alternate}
+body::after{background:radial-gradient(closest-side,var(--c2),transparent);top:auto;left:auto;bottom:-45vmax;right:-35vmax;animation-delay:-7s;opacity:.22}
+@keyframes drift{to{transform:translate(18vmax,12vmax) scale(1.2)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes shine{to{background-position:-200% 0}}
+main{max-width:760px;margin:auto;padding:36px 16px 60px}
+h1{font:800 clamp(2.4rem,11vw,5rem)/1 Unbounded,sans-serif;margin:0 0 12px;background:linear-gradient(105deg,#fff 30%,var(--c2) 42%,#fff 50%,var(--c1) 70%,#fff) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.glass{background:linear-gradient(155deg,#ffffff24,#ffffff08 45%,#ffffff05);border:1px solid var(--line);border-radius:20px;box-shadow:inset 0 1px #ffffff55,0 16px 40px #0007;backdrop-filter:blur(18px) saturate(1.5)}
+#who{padding:16px;margin:24px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{font:inherit;color:inherit;background:#0007;border:1px solid var(--line);border-radius:14px;padding:12px 14px;flex:1;min-width:160px}
+button{font:800 .88rem Manrope,sans-serif;white-space:nowrap;cursor:pointer;border:0;border-radius:99px;padding:10px 18px;color:#07060f;background:linear-gradient(#fff,var(--c2) 50%,var(--c1));box-shadow:inset 0 1px #fff,0 4px 18px -6px var(--c1)}
+button:disabled{opacity:.4;cursor:default;box-shadow:none}
+:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+nav{display:flex;gap:6px;padding:6px;position:sticky;top:8px;z-index:2;border-radius:99px}
+nav button,.chips button{background:none;color:#d8d4f0;box-shadow:none}
+nav button{flex:1;padding:10px 2px;font-size:.8rem}
+nav button[aria-selected=true],.chips button[aria-pressed=true]{background:linear-gradient(#fff,var(--c2));color:#07060f}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px}
+.chips button{border:1px solid var(--line)}
+#q{width:100%;margin-top:10px}
+.art{position:relative;overflow:hidden;flex:none;width:52px;height:52px;border-radius:14px;box-shadow:0 6px 20px -6px var(--c1)}
+.art::before{content:'';position:absolute;inset:-30%;background:conic-gradient(var(--c1),#0a0814,var(--c2),#0a0814,var(--c1));animation:spin var(--s,8s) linear infinite}
+.art img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:12px}
+.era{background:linear-gradient(90deg,#07060fe0,#07060f80),var(--img,none) center/cover}
+.era{display:flex;gap:16px;align-items:center;padding:16px;margin-top:28px;border-color:var(--c1)}
+.era .art{width:112px;height:112px;border-radius:20px}
+.era .art img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:17px}
+h2{font:800 1.15rem Unbounded,sans-serif;margin:0}
+small{display:block;color:#b4afd4}
+ul,ol{list-style:none;padding:0;margin:0}
+li{display:flex;gap:14px;align-items:center;padding:10px 14px 10px 10px;margin-top:10px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+li:hover{transform:translateY(-2px);border-color:var(--c2)}
+li .txt{flex:1;min-width:0}
+li.voted{border-color:var(--c2);box-shadow:0 0 28px -6px var(--c1)}
+.rank{font:800 1.4rem Unbounded,sans-serif;color:var(--c2);min-width:2ch;text-align:center}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.player{padding:0;display:block}
+iframe{display:block;width:100%;height:80px;border:0;border-radius:14px}
+button.play{padding:10px 13px}
+.fit{margin:22px 0;padding:12px}
+.fit img{display:block;width:100%;border-radius:14px}
+figcaption{display:flex;gap:12px;align-items:center;padding:12px 4px 0}
+figcaption .txt{flex:1}
+#msg{min-height:1.5em;color:#ffd98a}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Yeat 2026</h1>
+<p>Pick your favorite release, leak and fit of 2026. One vote each, saved on this device.</p>
+<p id="msg" role="status"></p>
+<nav class="glass" id="nav"></nav>
+<input id="q" type="search" placeholder="Search a song" aria-label="Search a song">
+<div id="view"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const CFG = { url: '', key: '' };
+
+const group = (era, info, list) => list.split('|').map(t => ({ t, era, info }));
+const SONGS = {
+  release: [
+    ...group('adl', 'Mar 27', 'Purpose General|Face The Flamë|Lose Control|Griddlë|What I Want|Live Likë Dis|Tallër|My Way|Let King Tonka Talk|Dangerous House|NO MORE GHOSTS|2Nite|Geek Luv|Naked|Went Wrong|Real Life Shit|My Time|2Planës|Silk Facë|Back Home|Up From Here'),
+    ...group('cocoon', 'Sep 18', 'EARNËD IT|IN2THAT|MISS MY DAWG|LUH BIRK|HOLY WATËR|COCOON|TËNNIS'),
+    ...group('luh', 'Oct 23', 'Lil Krazy|Time Passëd|Liv Dis Lyfe|Real Trendsettër|When tha World Ends|MARCHING|SKLUB|u could|X with the boot up|Diseasë|HeliMAn|Countup|Martian|Last Day'),
+    ...group('single', 'with EsDeeKid · Feb 26', 'Made It On Our Own'),
+    ...group('single', 'Single · 2026', 'Million Dollar Minion|ON NOTHING'),
+    ...group('feature', 'Don Toliver · Jan 30', 'Rendezvous'),
+    ...group('feature', 'BNYX, Bizarrap, Peso Pluma · May 14', 'fuëgo')
+  ],
+  fit: [...group('fit', 'Houston · Aug 4', 'All White')],
+  leak: [
+    ...group('leak', 'Leaked Dec 22', 'HO TEL (with Lil Yachty)|idgaf [V2]|We Don\'t Trust You [V2]|4 and a 5 (with Lil Yachty)|Untitled Remix (with EsDeeKid)|Taco|newkranky [V4]|DIRT DAY Remix (with Zukenee)'),
+    ...group('leak', 'Leaked Dec 18', '2 Many Freaks (with Drake)'),
+    ...group('leak', 'Leaked Nov 25', 'Patterns'),
+    ...group('leak', 'Leaked Nov 19', 'as we speak [V6]|ILUV [V2]'),
+    ...group('leak', 'Leaked Nov 10', 'Tf up [V2]'),
+    ...group('leak', 'Leaked Oct 18', 'New Chain'),
+    ...group('leak', 'Leaked Oct 6', 'Want 2 Lmao|Wit me [V1]'),
+    ...group('leak', 'Leaked Sep 10', 'Trendy way'),
+    ...group('leak', 'Leaked Aug 9', 'Virgil'),
+    ...group('leak', 'Leaked Jul 21', 'Kant change'),
+    ...group('leak', 'Leaked Feb 1', 'Dont Go')
+  ]
+};
+const TABS = { release: 'Releases', leak: 'Leaks', fit: 'Fits', top: 'Top 10' };
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const live = Boolean(CFG.url && CFG.key);
+let db, mine = live ? {} : load('yv_votes', {}), ranks = [], tab = 'release', ready = !live;
+
+async function refresh() {
+  if (!live) { ranks = Object.entries(mine).map(([cat, song]) => ({ cat, song, votes: 1 })); return; }
+  const [own, all] = await Promise.all([db.from('votes').select('cat,song'), db.rpc('top_songs')]);
+  if (own.error || all.error) throw own.error || all.error;
+  mine = Object.fromEntries(own.data.map(r => [r.cat, r.song]));
+  ranks = all.data;
+}
+
+async function signIn() {
+  const { data } = await db.auth.getSession();
+  if (data.session) return data.session.user.id;
+  const res = await db.auth.signInAnonymously();
+  if (res.error) throw res.error;
+  return res.data.user.id;
+}
+
+async function vote(cat, song) {
+  try {
+    if (live) {
+      await signIn();
+      const { error } = await db.from('votes').insert({ cat, song });
+      if (error && error.code !== '23505') throw error;
+    } else {
+      mine = load('yv_votes', {});
+      mine[cat] ||= song;
+      save('yv_votes', mine);
+    }
+    await refresh();
+    $('msg').textContent = 'Vote saved.';
+  } catch { $('msg').textContent = 'Your vote was not saved. Try again.'; }
+  draw();
+}
+
+const ERAS = { adl: ['ADL', 'Album · Mar 27'], cocoon: ['COCOON', 'Project · Sep 18'], luh: ['Luh Leakyz Vol. 1', 'Collection · Oct 23'], single: ['Singles', '2026'], feature: ['Collabs', 'With other artists'], fit: ['Fits', 'Outfits of 2026'], leak: ['The Vault', 'Leaks of 2026'] };
+let era = 'all';
+
+// Pune pozele tale în covers/<era>.jpg; dacă lipsesc, rămâne animația.
+function art(key) {
+  const box = el('span', '', 'art t-' + key), img = el('img');
+  img.alt = '';
+  img.onerror = () => img.remove();
+  img.src = `covers/${key}.jpg`;
+  box.append(img);
+  return box;
+}
+
+// Player oficial Spotify; adaugă ID-ul piesei ca să cânte direct în pagină.
+const TRACKS = { 'Time Passëd': '2A1cugjbWnNb9xg1ZMEqi6', 'fuëgo': '6U656W6WTyQKur99ihSybx' };
+
+function play(song, li) {
+  const id = TRACKS[song.t];
+  const b = el('button', id ? '▶' : '↗', 'play');
+  b.setAttribute('aria-label', `Listen to ${song.t} on Spotify`);
+  b.onclick = () => {
+    if (!id) return window.open('https://open.spotify.com/search/' + encodeURIComponent('Yeat ' + song.t), '_blank', 'noopener');
+    if (li.nextSibling?.className === 'player') return li.nextSibling.remove();
+    const box = el('li', '', 'player'), f = el('iframe');
+    f.src = `https://open.spotify.com/embed/track/${id}`;
+    f.allow = 'autoplay; encrypted-media';
+    f.title = song.t;
+    box.append(f);
+    li.after(box);
+  };
+  return b;
+}
+
+function drawFits(view) {
+  for (const fit of SONGS.fit) {
+    const card = el('figure', '', 'glass fit'), img = el('img'), cap = el('figcaption'), text = el('div', '', 'txt');
+    img.src = 'covers/fit-white.jpg';
+    img.alt = 'All white outfit';
+    const vr = row(fit, 'fit');
+    text.append(el('strong', fit.t), el('small', fit.info));
+    cap.append(text, vr.querySelector('button'));
+    card.append(img, cap);
+    view.append(card);
+  }
+}
+
+function row(song, cat) {
+  const voted = mine[cat] === song.t;
+  const li = el('li', '', `glass t-${song.era}` + (voted ? ' voted' : ''));
+  const text = el('div', '', 'txt');
+  text.append(el('strong', song.t), el('small', song.info));
+  const btn = el('button', voted ? 'Your vote ✓' : 'Vote');
+  btn.disabled = !ready || Boolean(mine[cat]);
+  btn.onclick = () => {
+    if (btn.dataset.sure) { btn.disabled = true; vote(cat, song.t); }
+    else { btn.dataset.sure = 1; btn.textContent = 'Confirm'; }
+  };
+  li.append(art(song.era), text, ...(cat === 'release' ? [play(song, li)] : []), btn);
+  return li;
+}
+
+function button(label, attr, on, click) {
+  const b = el('button', label);
+  b.setAttribute(attr, on);
+  b.onclick = click;
+  return b;
+}
+
+function draw() {
+  document.body.className = 't-' + (tab === 'release' ? era : tab === 'top' ? 'all' : tab);
+  $('q').hidden = tab === 'top' || tab === 'fit';
+  $('nav').replaceChildren(...Object.entries(TABS).map(([k, label]) => button(label, 'aria-selected', k === tab, () => {
+    tab = k; draw();
+    if (k === 'top' && live && ready) refresh().then(draw).catch(() => {});
+  })));
+  const view = $('view');
+  view.replaceChildren();
+  if (tab === 'top') return drawTop(view);
+  if (tab === 'fit') return drawFits(view);
+  if (tab === 'release') {
+    const chips = el('div', '', 'chips');
+    chips.append(...['all', ...Object.keys(ERAS).filter(k => k !== 'leak' && k !== 'fit')].map(k =>
+      button(k === 'all' ? 'All' : ERAS[k][0], 'aria-pressed', k === era, () => { era = k; draw(); })));
+    view.append(chips);
+  }
+  const q = $('q').value.toLowerCase();
+  let any = false;
+  for (const key of Object.keys(ERAS)) {
+    if (tab === 'release' && era !== 'all' && era !== key) continue;
+    const found = SONGS[tab].filter(s => s.era === key && s.t.toLowerCase().includes(q));
+    if (!found.length) continue;
+    any = true;
+    const banner = el('header', '', 'glass era t-' + key), text = el('div'), ul = el('ul');
+    text.append(el('h2', ERAS[key][0]), el('small', ERAS[key][1]));
+    banner.style.setProperty('--img', `url(covers/${key}.jpg)`);
+    banner.append(art(key), text);
+    ul.append(...found.map(s => row(s, tab)));
+    view.append(banner, ul);
+  }
+  if (!any) view.append(el('p', 'No songs found.'));
+}
+
+function drawTop(view) {
+  for (const cat of ['release', 'leak', 'fit']) {
+    const list = ranks.filter(r => r.cat === cat && SONGS[cat].some(s => s.t === r.song))
+      .sort((a, b) => b.votes - a.votes).slice(0, 10);
+    const ol = el('ol');
+    list.forEach((r, i) => {
+      const song = SONGS[cat].find(s => s.t === r.song);
+      const li = el('li', '', 'glass t-' + song.era), text = el('div', '', 'txt'), bar = el('span', '', 'bar');
+      text.append(el('strong', r.song), el('small', `${r.votes} ${r.votes == 1 ? 'vote' : 'votes'}`));
+      bar.style.width = (r.votes / list[0].votes * 100) + '%';
+      li.append(el('span', i + 1, 'rank'), art(song.era), text, bar);
+      ol.append(li);
+    });
+    const h = el('h2', TABS[cat]);
+    h.style.marginTop = '28px';
+    view.append(h, list.length ? ol : el('p', 'No votes yet. Be the first.'));
+  }
+}
+
+$('q').oninput = draw;
+
+(async () => {
+  if (!live) $('msg').textContent = 'Demo mode: votes stay on this device only.';
+  draw();
+  try {
+    if (live) {
+      db = window.supabase.createClient(CFG.url, CFG.key);
+      await signIn();
+      await refresh();
+      ready = true;
+    } else await refresh();
+  } catch { $('msg').textContent = 'The vote server is not responding. Reload the page.'; }
+  draw();
+})();
+</script>
+</body>
+</html>
