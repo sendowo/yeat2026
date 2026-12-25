@@ -160,7 +160,55 @@ function art(key) {
 }
 
 // Player oficial Spotify; adaugă ID-ul piesei ca să cânte direct în pagină.
-const TRACKS = { 'Time Passëd': '2A1cugjbWnNb9xg1ZMEqi6', 'fuëgo': '6U656W6WTyQKur99ihSybx' };
+const TRACKS = {
+  'Purpose General': '44PH8NLzVddk4qhAUvm4v3',
+  'Face The Flamë': '5WTG3IGRkPoOj03HC4wT9v',
+  'Lose Control': '7f6kRhjrpsZzfcpI0o7xVr',
+  'Griddlë': '1VvXLOfkv1zxa3LZ0zBXt2',
+  'What I Want': '2lBUihq5ROo3SgljLrNB64',
+  'Live Likë Dis': '2MicPxl8S4JpPpWSitf6N2',
+  'Tallër': '2RYuJMA76j0mFiVbOIJWnR',
+  'My Way': '04KGYP88lnBiS5kDZFgJV7',
+  'Let King Tonka Talk': '10Jh65STFxzCdmm1CHgKW5',
+  'Dangerous House': '5SpNyQKfpsETyU51SNOI1S',
+  'NO MORE GHOSTS': '6p0ckgvqiffTIOS7VYnuog',
+  '2Nite': '7aqmWmJqahTatuuDVXVzUp',
+  'Geek Luv': '4Ju97cZLTQuiYyCoPULu6z',
+  'Naked': '44VsiAaMVbnj1zeqVUEspg',
+  'Went Wrong': '4VpoMzQCFaTMNWMcJBhYPc',
+  'Real Life Shit': '3ZehjtKiWtzeoI6cdRqTde',
+  'My Time': '4l3z5vr4sgHuY6IMWzsgnN',
+  '2Planës': '6PkIqL6yVLvw81g6IkkJ3x',
+  'Silk Facë': '1Do46rEcHMv3u9P5lUzJ9Z',
+  'Back Home': '40oYjPdjvFBCZH1Smsk46H',
+  'Up From Here': '63jpEaRkGiUGvhnC9tRfVZ',
+  'EARNËD IT': '0F0uSTQGmuF1JxmEtbZFxw',
+  'IN2THAT': '0jZVcptTJu7KZWcf9aH7re',
+  'MISS MY DAWG': '0r1Az9a4ReL7dpBvtHjq5A',
+  'LUH BIRK': '49PmdT1y8jAtTLzw7kOH5K',
+  'HOLY WATËR': '6DFkPlZfQfKKe37SV1Bx9B',
+  'COCOON': '0YgLjBYLRynYgsAip8bPwu',
+  'TËNNIS': '74L7URzDAbjTFjtT10SiZP',
+  'Lil Krazy': '3301sy6RP2XMn67qrjzY0y',
+  'Time Passëd': '2A1cugjbWnNb9xg1ZMEqi6',
+  'Liv Dis Lyfe': '0NDrCAVGZgsQbOvOCCYFEe',
+  'Real Trendsettër': '2TtAFx0HcxsVNol1icg4yF',
+  'When tha World Ends': '3rzONr4PlNPtXiO9TGY0XE',
+  'MARCHING': '6kqjS74GiIXe5ix90gGEDY',
+  'SKLUB': '0gJfNHX3p51C4ufniFFgpF',
+  'u could': '2VIavnKL2Hpth0fJS10A3S',
+  'X with the boot up': '663KAYJ2tUKQhHQLd5LwAz',
+  'Diseasë': '1awtLtmFAcsAO1P7OTeOSj',
+  'HeliMAn': '6pcjEinytl5H0ToCdQVoGH',
+  'Countup': '0Avd3IwLnCDp3HErwUIsjA',
+  'Martian': '1CXKoF2fu51ZGoKYy0Gqmy',
+  'Last Day': '5Rlpx1R2OmQPWJi2EfyTmG',
+  'Made It On Our Own': '13Z2JpNwN54a5WXacGYtLs',
+  'Million Dollar Minion': '1jHiP5OoRNAzKx6i8qIyKg',
+  'ON NOTHING': '0EfkB8iQhNxfXCjrKVdms5',
+  'Rendezvous': '2Ejyg4CavumEr7lFUkk9aF',
+  'fuëgo': '6U656W6WTyQKur99ihSybx'
+};
 
 function play(song, li) {
   const id = TRACKS[song.t];
@@ -169,6 +217,7 @@ function play(song, li) {
   b.onclick = () => {
     if (!id) return window.open('https://open.spotify.com/search/' + encodeURIComponent('Yeat ' + song.t), '_blank', 'noopener');
     if (li.nextSibling?.className === 'player') return li.nextSibling.remove();
+    document.querySelectorAll('.player').forEach(p => p.remove());
     const box = el('li', '', 'player'), f = el('iframe');
     f.src = `https://open.spotify.com/embed/track/${id}`;
     f.allow = 'autoplay; encrypted-media';
