@@ -17,4 +17,4 @@ Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 ## Limită
 Cine șterge datele browserului sau folosește alt dispozitiv poate vota din nou.
 
-Pozele albumelor sunt în `covers/`: `adl.jpg`, `cocoon.jpg`, `luh.jpg`, `fit.jpg`, `fit-white.jpg`.
+Pozele albumelor sunt în `covers/`: `adl.jpg`, `cocoon.jpg`, `luh.jpg`, `fit.jpg`, `fit-*.jpg`.

@@ -60,6 +60,14 @@ button.play{padding:10px 13px}
 .fit img{display:block;width:100%;border-radius:14px}
 figcaption{display:flex;gap:12px;align-items:center;padding:12px 4px 0}
 figcaption .txt{flex:1}
+.fits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.fits .fit{margin:0;padding:8px;display:flex;flex-direction:column}
+.fits img{aspect-ratio:4/5;object-fit:cover}
+.fits figcaption{flex-wrap:wrap;flex:1;align-content:space-between}
+.fits figcaption button{width:100%}
+li.glass{backdrop-filter:none;content-visibility:auto;contain-intrinsic-size:auto 74px}
+.month{font:800 1rem Unbounded,sans-serif;padding:18px 2px 0;margin:0}
+.month:hover{transform:none}
 #msg{min-height:1.5em;color:#ffd98a}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -88,20 +96,13 @@ const SONGS = {
     ...group('feature', 'Don Toliver · Jan 30', 'Rendezvous'),
     ...group('feature', 'BNYX, Bizarrap, Peso Pluma · May 14', 'fuëgo')
   ],
-  fit: [...group('fit', 'Houston · Aug 4', 'All White')],
-  leak: [
-    ...group('leak', 'Leaked Dec 22', 'HO TEL (with Lil Yachty)|idgaf [V2]|We Don\'t Trust You [V2]|4 and a 5 (with Lil Yachty)|Untitled Remix (with EsDeeKid)|Taco|newkranky [V4]|DIRT DAY Remix (with Zukenee)'),
-    ...group('leak', 'Leaked Dec 18', '2 Many Freaks (with Drake)'),
-    ...group('leak', 'Leaked Nov 25', 'Patterns'),
-    ...group('leak', 'Leaked Nov 19', 'as we speak [V6]|ILUV [V2]'),
-    ...group('leak', 'Leaked Nov 10', 'Tf up [V2]'),
-    ...group('leak', 'Leaked Oct 18', 'New Chain'),
-    ...group('leak', 'Leaked Oct 6', 'Want 2 Lmao|Wit me [V1]'),
-    ...group('leak', 'Leaked Sep 10', 'Trendy way'),
-    ...group('leak', 'Leaked Aug 9', 'Virgil'),
-    ...group('leak', 'Leaked Jul 21', 'Kant change'),
-    ...group('leak', 'Leaked Feb 1', 'Dont Go')
-  ]
+  fit: [
+    { t: 'All White', era: 'fit', info: 'Houston · Aug 4', img: 'covers/fit-white.jpg' },
+    { t: 'White Zip Hoodie', era: 'fit', info: 'Fit of 2026', img: 'covers/fit-hoodie.jpg' },
+    { t: 'White Cap & Gloves', era: 'fit', info: 'Fit of 2026', img: 'covers/fit-gloves.jpg' },
+    { t: 'Grey Camo Jacket', era: 'fit', info: 'Fit of 2026', img: 'covers/fit-camo.jpg' }
+  ],
+  leak: [{"t":"Passed dat","era":"leak","info":"Leaked Jan 13"},{"t":"SYMPATHY4ME","era":"leak","info":"Leaked Jan 19"},{"t":"Crime","era":"leak","info":"Leaked Jan 24"},{"t":"look up","era":"leak","info":"Leaked Jan 25"},{"t":"Summrs - cant get that (with Yeat)","era":"leak","info":"Leaked Jan 26"},{"t":"Summrs - Front Row (with Yeat)","era":"leak","info":"Leaked Jan 26"},{"t":"Keep Goin Interlude","era":"leak","info":"Leaked Jan 27"},{"t":"My Sh!t","era":"leak","info":"Leaked Jan 27"},{"t":"Yeat","era":"leak","info":"Leaked Jan 27"},{"t":"5am on x freestyle","era":"leak","info":"Leaked Jan 27"},{"t":"Hit Making","era":"leak","info":"Leaked Jan 27"},{"t":"Rackz","era":"leak","info":"Leaked Jan 27"},{"t":"jus talkin fr lol","era":"leak","info":"Leaked Jan 27"},{"t":"yeee","era":"leak","info":"Leaked Jan 27"},{"t":"ALL DAY","era":"leak","info":"Leaked Jan 27"},{"t":"Cant trust me","era":"leak","info":"Leaked Jan 27"},{"t":"condo on the moon","era":"leak","info":"Leaked Jan 27"},{"t":"Do it","era":"leak","info":"Leaked Jan 27"},{"t":"Gravëlroad","era":"leak","info":"Leaked Jan 27"},{"t":"imma bastard","era":"leak","info":"Leaked Jan 27"},{"t":"head first","era":"leak","info":"Leaked Jan 27"},{"t":"new face","era":"leak","info":"Leaked Jan 29"},{"t":"Racky up","era":"leak","info":"Leaked Jan 29"},{"t":"Hëllo","era":"leak","info":"Leaked Jan 31"},{"t":"1st of my kind","era":"leak","info":"Leaked Feb 1"},{"t":"Glö Gö UP","era":"leak","info":"Leaked Feb 1"},{"t":"Hunnid Now","era":"leak","info":"Leaked Feb 1"},{"t":"silent","era":"leak","info":"Leaked Feb 1"},{"t":"Livin lyke us","era":"leak","info":"Leaked Feb 1"},{"t":"wat u did today","era":"leak","info":"Leaked Feb 1"},{"t":"66 nitës","era":"leak","info":"Leaked Feb 1"},{"t":"cant go 4 it","era":"leak","info":"Leaked Feb 1"},{"t":"one thing i fear","era":"leak","info":"Leaked Feb 1"},{"t":"BNYX® & Yeat - blood on the field","era":"leak","info":"Leaked Feb 1"},{"t":"293842341","era":"leak","info":"Leaked Feb 1"},{"t":"BACK 2 BASICS","era":"leak","info":"Leaked Feb 1"},{"t":"circle back","era":"leak","info":"Leaked Feb 1"},{"t":"Dont get 2 close","era":"leak","info":"Leaked Feb 1"},{"t":"time again","era":"leak","info":"Leaked Feb 1"},{"t":"falloutthesky","era":"leak","info":"Leaked Feb 1"},{"t":"hurricaine","era":"leak","info":"Leaked Feb 1"},{"t":"dangerously","era":"leak","info":"Leaked Feb 1"},{"t":"hit tha ground","era":"leak","info":"Leaked Feb 1"},{"t":"lyfe stealer","era":"leak","info":"Leaked Feb 1"},{"t":"outside time","era":"leak","info":"Leaked Feb 1"},{"t":"Sizeitup","era":"leak","info":"Leaked Feb 1"},{"t":"stepp back","era":"leak","info":"Leaked Feb 1"},{"t":"super chicken","era":"leak","info":"Leaked Feb 1"},{"t":"vibewme","era":"leak","info":"Leaked Feb 1"},{"t":"COKE (with Young Thug)","era":"leak","info":"Leaked Feb 1"},{"t":"crash out","era":"leak","info":"Leaked Feb 1"},{"t":"days go by","era":"leak","info":"Leaked Feb 1"},{"t":"dont go","era":"leak","info":"Leaked Feb 1"},{"t":"never catch on","era":"leak","info":"Leaked Feb 1"},{"t":"take back","era":"leak","info":"Leaked Feb 1"},{"t":"w0rldchangrs","era":"leak","info":"Leaked Feb 1"},{"t":"awayfromit","era":"leak","info":"Leaked Feb 1"},{"t":"DAMAGE","era":"leak","info":"Leaked Feb 1"},{"t":"dead2me interlude","era":"leak","info":"Leaked Feb 1"},{"t":"dead spirits (with Summrs)","era":"leak","info":"Leaked Feb 1"},{"t":"everywhere","era":"leak","info":"Leaked Feb 1"},{"t":"GODAMNIT","era":"leak","info":"Leaked Feb 1"},{"t":"heartlock","era":"leak","info":"Leaked Feb 1"},{"t":"Lose ur mind w me","era":"leak","info":"Leaked Feb 1"},{"t":"MOLLYKUP","era":"leak","info":"Leaked Feb 1"},{"t":"New view","era":"leak","info":"Leaked Feb 1"},{"t":"Pulled in first","era":"leak","info":"Leaked Feb 1"},{"t":"pullup time","era":"leak","info":"Leaked Feb 1"},{"t":"SMDP","era":"leak","info":"Leaked Feb 1"},{"t":"BACKWARD","era":"leak","info":"Leaked Feb 5"},{"t":"melt em","era":"leak","info":"Leaked Feb 6"},{"t":"Cali","era":"leak","info":"Leaked Feb 16"},{"t":"NGeeYL - Babydrake (with Yeat)","era":"leak","info":"Leaked Mar 2"},{"t":"Wit da gods","era":"leak","info":"Leaked Mar 7"},{"t":"Pullup","era":"leak","info":"Leaked Mar 7"},{"t":"TRY2DAMAGE","era":"leak","info":"Leaked Mar 7"},{"t":"Barbarian","era":"leak","info":"Leaked Mar 7"},{"t":"keep tellin em","era":"leak","info":"Leaked Mar 7"},{"t":"Style lyfe","era":"leak","info":"Leaked Mar 7"},{"t":"move enough dope","era":"leak","info":"Leaked Mar 8"},{"t":"Ion care","era":"leak","info":"Leaked Mar 25"},{"t":"Kry bout it","era":"leak","info":"Leaked Mar 25"},{"t":"H.A.B","era":"leak","info":"Leaked Apr 9"},{"t":"Oh My Pockets","era":"leak","info":"Leaked Apr 9"},{"t":"Fuck witcha","era":"leak","info":"Leaked Apr 11"},{"t":"no y","era":"leak","info":"Leaked Apr 11"},{"t":"peel","era":"leak","info":"Leaked Apr 13"},{"t":"Walk","era":"leak","info":"Leaked Apr 17"},{"t":"NEW CA$H","era":"leak","info":"Leaked Apr 17"},{"t":"Pain Addict","era":"leak","info":"Leaked Apr 17"},{"t":"Super chef","era":"leak","info":"Leaked Apr 17"},{"t":"Detour","era":"leak","info":"Leaked Apr 17"},{"t":"SwagHollywood - swoolife (with Yeat)","era":"leak","info":"Leaked Apr 17"},{"t":"No Notice","era":"leak","info":"Leaked Apr 17"},{"t":"Tropical","era":"leak","info":"Leaked Apr 17"},{"t":"Slide","era":"leak","info":"Leaked Apr 17"},{"t":"SLow Down","era":"leak","info":"Leaked Apr 17"},{"t":"that thing","era":"leak","info":"Leaked Apr 17"},{"t":"My cadence","era":"leak","info":"Leaked Apr 17"},{"t":"The Wolf","era":"leak","info":"Leaked Apr 17"},{"t":"RP","era":"leak","info":"Leaked Apr 18"},{"t":"Izaya Tiji - Cop my style (with YEAT)","era":"leak","info":"Leaked Apr 18"},{"t":"Popout","era":"leak","info":"Leaked Apr 18"},{"t":"gon3","era":"leak","info":"Leaked Apr 18"},{"t":"ONE TAKE","era":"leak","info":"Leaked Apr 20"},{"t":"insane (with Izaya Tiji)","era":"leak","info":"Leaked Apr 24"},{"t":"Kankan & Yeat - freestyle","era":"leak","info":"Leaked Apr 30"},{"t":"feel none no more","era":"leak","info":"Leaked May 2"},{"t":"condo","era":"leak","info":"Leaked May 3"},{"t":"ever know freestyle","era":"leak","info":"Leaked May 5"},{"t":"it Up","era":"leak","info":"Leaked May 11"},{"t":"HOT 2 THA TOUCH","era":"leak","info":"Leaked May 12"},{"t":"Monster","era":"leak","info":"Leaked May 18"},{"t":"Perfect Timing","era":"leak","info":"Leaked May 18"},{"t":"Kant Luvv","era":"leak","info":"Leaked May 19"},{"t":"Xd em out story","era":"leak","info":"Leaked May 20"},{"t":"Ight","era":"leak","info":"Leaked May 22"},{"t":"DROPTOP","era":"leak","info":"Leaked May 23"},{"t":"3AM","era":"leak","info":"Leaked May 25"},{"t":"Wassup","era":"leak","info":"Leaked May 25"},{"t":"bopster","era":"leak","info":"Leaked May 25"},{"t":"RIsky","era":"leak","info":"Leaked May 25"},{"t":"REUP","era":"leak","info":"Leaked May 25"},{"t":"High Style","era":"leak","info":"Leaked May 30"},{"t":"Distance","era":"leak","info":"Leaked Jun 5"},{"t":"cant complain","era":"leak","info":"Leaked Jun 5"},{"t":"got 2 slow down","era":"leak","info":"Leaked Jun 7"},{"t":"OTW!","era":"leak","info":"Leaked Jun 8"},{"t":"Snap tha chain","era":"leak","info":"Leaked Jun 8"},{"t":"skervem","era":"leak","info":"Leaked Jun 8"},{"t":"deep blue 30","era":"leak","info":"Leaked Jun 9"},{"t":"Im Sorry","era":"leak","info":"Leaked Jun 9"},{"t":"Isnt that crazy","era":"leak","info":"Leaked Jun 9"},{"t":"L!VE","era":"leak","info":"Leaked Jun 9"},{"t":"Big boy rackz","era":"leak","info":"Leaked Jun 18"},{"t":"New X","era":"leak","info":"Leaked Jun 20"},{"t":"Big Kiid","era":"leak","info":"Leaked Jun 22"},{"t":"Cant stop this","era":"leak","info":"Leaked Jun 22"},{"t":"ENOUGH","era":"leak","info":"Leaked Jun 22"},{"t":"Rëal SPill","era":"leak","info":"Leaked Jun 23"},{"t":"lotta choices","era":"leak","info":"Leaked Jun 23"},{"t":"Stupid Rich shyt","era":"leak","info":"Leaked Jun 24"},{"t":"1st hunnid","era":"leak","info":"Leaked Jun 24"},{"t":"Started Off","era":"leak","info":"Leaked Jun 25"},{"t":"Walkd Inn","era":"leak","info":"Leaked Jun 25"},{"t":"real is rare","era":"leak","info":"Leaked Jun 26"},{"t":"ROLL","era":"leak","info":"Leaked Jun 26"},{"t":"death note","era":"leak","info":"Leaked Jul 8"},{"t":"Lil Yachty - Still (with YEAT)","era":"leak","info":"Leaked Jul 8"},{"t":"Cant go","era":"leak","info":"Leaked Jul 11"},{"t":"FEEL YOU","era":"leak","info":"Leaked Jul 12"},{"t":"Kant Switch","era":"leak","info":"Leaked Jul 16"},{"t":"ball w us","era":"leak","info":"Leaked Jul 16"},{"t":"1990BISHOP - Guap Way (with Lil Yeat)","era":"leak","info":"Leaked Jul 17"},{"t":"Fake Luv Freestyle","era":"leak","info":"Leaked Jul 17"},{"t":"2 be honest","era":"leak","info":"Leaked Jul 17"},{"t":"Done wit","era":"leak","info":"Leaked Jul 17"},{"t":"If i did","era":"leak","info":"Leaked Jul 20"},{"t":"Buying Shit","era":"leak","info":"Leaked Jul 21"},{"t":"Lil Yachty & Yeat - DOWN","era":"leak","info":"Leaked Jul 22"},{"t":"Justin Bieber - YOU KNOW I CARE (with Yeat)","era":"leak","info":"Leaked Jul 23"},{"t":"Died Once","era":"leak","info":"Leaked Jul 24"},{"t":"li work (with SeptembersRich & VONDORICH)","era":"leak","info":"Leaked Jul 24"},{"t":"nother league (with PercThurdi)","era":"leak","info":"Leaked Jul 24"},{"t":"Krazy Up","era":"leak","info":"Leaked Jul 24"},{"t":"Ughh","era":"leak","info":"Leaked Jul 24"},{"t":"NY","era":"leak","info":"Leaked Jul 25"},{"t":"Crashing Down","era":"leak","info":"Leaked Jul 29"},{"t":"as me (with SeptembersRich)","era":"leak","info":"Leaked Jul 31"},{"t":"Told em i got rich","era":"leak","info":"Leaked Aug 4"},{"t":"Paradiese","era":"leak","info":"Leaked Aug 5"},{"t":"Pandemic","era":"leak","info":"Leaked Aug 6"},{"t":"Virgil","era":"leak","info":"Leaked Aug 9"},{"t":"2 kut off","era":"leak","info":"Leaked Aug 10"},{"t":"brazi","era":"leak","info":"Leaked Sep 7"},{"t":"luuuv","era":"leak","info":"Leaked Sep 7"},{"t":"Wat u do","era":"leak","info":"Leaked Sep 10"},{"t":"New season","era":"leak","info":"Leaked Sep 10"},{"t":"HOPPED OUT","era":"leak","info":"Leaked Sep 24"},{"t":"headless","era":"leak","info":"Leaked Oct 15"},{"t":"New Chain","era":"leak","info":"Leaked Oct 18"},{"t":"Spend it","era":"leak","info":"Leaked Oct 23"},{"t":"Move","era":"leak","info":"Leaked Oct 28"},{"t":"End of the day","era":"leak","info":"Leaked Oct 29"},{"t":"Seent it All","era":"leak","info":"Leaked Oct 29"},{"t":"Die today remix","era":"leak","info":"Leaked Oct 29"},{"t":"Ion Know","era":"leak","info":"Leaked Oct 29"},{"t":"1st off ... (6minfreestyle Remix)","era":"leak","info":"Leaked Oct 29"},{"t":"Rackie Fitness","era":"leak","info":"Leaked Oct 29"},{"t":"X krazy (remix)","era":"leak","info":"Leaked Oct 29"},{"t":"Ken Carson - Pull Up (with Yeat)","era":"leak","info":"Leaked Oct 29"},{"t":"Feel More","era":"leak","info":"Leaked Oct 30"},{"t":"Spoil Me","era":"leak","info":"Leaked Nov 2"},{"t":"Tf up","era":"leak","info":"Leaked Nov 10"},{"t":"Raised Me","era":"leak","info":"Leaked Dec 10"},{"t":"Drake - 2 Many Freaks","era":"leak","info":"Leaked Dec 18"},{"t":"HO TEL","era":"leak","info":"Leaked Dec 22"}]
 };
 const TABS = { release: 'Releases', leak: 'Leaks', fit: 'Fits', top: 'Top 10' };
 
@@ -148,13 +149,14 @@ async function vote(cat, song) {
 
 const ERAS = { adl: ['ADL', 'Album · Mar 27'], cocoon: ['COCOON', 'Project · Sep 18'], luh: ['Luh Leakyz Vol. 1', 'Collection · Oct 23'], single: ['Singles', '2026'], feature: ['Collabs', 'With other artists'], fit: ['Fits', 'Outfits of 2026'], leak: ['The Vault', 'Leaks of 2026'] };
 let era = 'all';
+const MONTHS = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' };
 
 // Pune pozele tale în covers/<era>.jpg; dacă lipsesc, rămâne animația.
-function art(key) {
+function art(key, src) {
   const box = el('span', '', 'art t-' + key), img = el('img');
   img.alt = '';
   img.onerror = () => img.remove();
-  img.src = `covers/${key}.jpg`;
+  img.src = src || `covers/${key}.jpg`;
   box.append(img);
   return box;
 }
@@ -229,15 +231,18 @@ function play(song, li) {
 }
 
 function drawFits(view) {
+  const grid = el('div', '', 'fits');
+  view.append(grid);
   for (const fit of SONGS.fit) {
     const card = el('figure', '', 'glass fit'), img = el('img'), cap = el('figcaption'), text = el('div', '', 'txt');
-    img.src = 'covers/fit-white.jpg';
-    img.alt = 'All white outfit';
+    img.src = fit.img;
+    img.alt = fit.t;
+    img.loading = 'lazy';
     const vr = row(fit, 'fit');
     text.append(el('strong', fit.t), el('small', fit.info));
     cap.append(text, vr.querySelector('button'));
     card.append(img, cap);
-    view.append(card);
+    grid.append(card);
   }
 }
 
@@ -252,7 +257,7 @@ function row(song, cat) {
     if (btn.dataset.sure) { btn.disabled = true; vote(cat, song.t); }
     else { btn.dataset.sure = 1; btn.textContent = 'Confirm'; }
   };
-  li.append(art(song.era), text, ...(cat === 'release' ? [play(song, li)] : []), btn);
+  li.append(art(song.era, song.img), text, ...(cat === 'release' ? [play(song, li)] : []), btn);
   return li;
 }
 
@@ -291,7 +296,12 @@ function draw() {
     text.append(el('h2', ERAS[key][0]), el('small', ERAS[key][1]));
     banner.style.setProperty('--img', `url(covers/${key}.jpg)`);
     banner.append(art(key), text);
-    ul.append(...found.map(s => row(s, tab)));
+    let month = '';
+    for (const s of found) {
+      const m = tab === 'leak' ? s.info.split(' ')[1] : '';
+      if (m !== month) { month = m; ul.append(el('li', MONTHS[m], 'month')); }
+      ul.append(row(s, tab));
+    }
     view.append(banner, ul);
   }
   if (!any) view.append(el('p', 'No songs found.'));
@@ -307,7 +317,7 @@ function drawTop(view) {
       const li = el('li', '', 'glass t-' + song.era), text = el('div', '', 'txt'), bar = el('span', '', 'bar');
       text.append(el('strong', r.song), el('small', `${r.votes} ${r.votes == 1 ? 'vote' : 'votes'}`));
       bar.style.width = (r.votes / list[0].votes * 100) + '%';
-      li.append(el('span', i + 1, 'rank'), art(song.era), text, bar);
+      li.append(el('span', i + 1, 'rank'), art(song.era, song.img), text, bar);
       ol.append(li);
     });
     const h = el('h2', TABS[cat]);
